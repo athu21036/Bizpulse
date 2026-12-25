@@ -51,6 +51,13 @@ const FEATS = [
   [['Mô phỏng quyết định', 'Decision simulator'], ['Thử trước khi thuê người, nhập hàng hoặc vay.', 'Test it before you hire, restock or borrow.']],
   [['Thuế', 'Tax'], ['Nhắc hạn và ước thuế theo doanh thu thực tế.', 'Reminders and an estimate from your real sales.']],
 ];
+const ICONS = [ // cùng thứ tự với FEATS
+  'M4 17a9 9 0 1 1 18 0M13 17l4-6M4 21h18',
+  'M3 21h20M4 16l6-6 4 4 8-9M22 10V5h-5',
+  'M4 6l2 2 3-4M4 13l2 2 3-4M4 20l2 2 3-4M13 6h9M13 13h9M13 20h9',
+  'M6 4v18M6 9h10l-3-3M6 17h15l-3-3M16 9l-3 3M21 17l-3 3',
+  'M6 3h14v20l-3-2-4 2-4-2-3 2zM10 9h6M10 14h6',
+];
 const FAQ = [
   [['Tôi dùng BizPulse được chưa?', 'Can I use BizPulse now?'], ['Chưa. BizPulse đang ở giai đoạn đề tài và chưa ra mắt. Trang này cho bạn xem trước các gói và cách hoạt động.', 'Not yet. BizPulse is still a project and has not launched. This page previews the plans and how it works.']],
   [['BizPulse khác gì phần mềm bán hàng?', 'How is BizPulse different from sales software?'], ['Phần mềm bán hàng ghi lại giao dịch. BizPulse dùng số liệu đó để dự báo tiền và gợi ý việc nên làm. Bạn vẫn giữ phần mềm đang dùng.', 'Sales software records transactions. BizPulse uses that data to forecast cash and suggest actions. You keep the software you use today.']],
@@ -121,10 +128,10 @@ function chart() {
   const line = v.map((m, d) => `${x(d)},${y(m).toFixed(1)}`).join(' ');
   return `<svg viewBox="0 0 460 250" role="img" aria-label="${t(['Biểu đồ số dư 30 ngày, thấp nhất 16 triệu vào ngày thứ 20', '30-day balance chart, lowest 16 million đ on day 20'])}">
     ${[0, 20, 40, 60].map(m => `<path d="M34 ${y(m)}H442" stroke="var(--line)"/><text x="26" y="${y(m) + 5}" text-anchor="end">${m}</text>`).join('')}
-    <polygon points="34,214 ${line} 442,214" fill="var(--wall)" opacity=".55"/><polyline points="${line}" fill="none" stroke="var(--ink)" stroke-width="3"/>
-    <circle cx="${x(20)}" cy="${y(v[20])}" r="7" fill="#d3202a"/>
+    <polygon points="34,214 ${line} 442,214" fill="var(--blue)" opacity=".25"/><polyline points="${line}" fill="none" stroke="var(--navy)" stroke-width="3"/>
+    <circle cx="${x(20)}" cy="${y(v[20])}" r="7" fill="var(--amber)" stroke="var(--navy)" stroke-width="2.5"/>
     <text x="${x(20)}" y="${y(v[20]) - 52}" text-anchor="middle" style="font-weight:700">${t(['Ngày 20: còn ', 'Day 20: '])}${mil(Math.round(v[20]))}</text>
-    <path d="M${x(20)} ${y(v[20]) - 45}V${y(v[20]) - 10}" stroke="#d3202a" stroke-width="2"/>
+    <path d="M${x(20)} ${y(v[20]) - 45}V${y(v[20]) - 10}" stroke="var(--navy)" stroke-width="1.5"/>
     ${[1, 10, 20, 30].map(d => `<text x="${x(d)}" y="238" text-anchor="middle">${d}</text>`).join('')}</svg>`;
 }
 const row = (a, b) => `<li><span>${t(a)}</span><b>${t(b)}</b></li>`;
@@ -144,7 +151,7 @@ const SCREENS = [
     <ul class="rows">${row(['Doanh thu đã ghi nhận', 'Sales recorded'], ['390 triệu', '390 million đ'])}${row(['Ước thuế phải nộp', 'Estimate of tax due'], ['Tính từ doanh thu này', 'Based on these sales'])}${row(['Hồ sơ cho kế toán', 'File for accountant'], ['Gói Business', 'Business plan'])}</ul>`,
 ];
 function drawTabs() {
-  $('tabs').innerHTML = FEATS.map((f, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="stage" aria-selected="${i === tab}" tabindex="${i === tab ? 0 : -1}"><b>${t(f[0])}</b><span>${t(f[1])}</span></button>`).join('');
+  $('tabs').innerHTML = FEATS.map((f, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="stage" aria-selected="${i === tab}" tabindex="${i === tab ? 0 : -1}"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="${ICONS[i]}"/></svg><b>${t(f[0])}</b><span>${t(f[1])}</span></button>`).join('');
   drawStage();
 }
 function drawStage() { $('stage').setAttribute('aria-labelledby', 'tab' + tab); $('stage').innerHTML = `<div class="screen">${SCREENS[tab]()}</div>`; }
