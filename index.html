@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>BizPulse chọn gói</title>
+<meta name="claude:search" content="Product page for BizPulse, a planned money assistant for small Vietnamese shops. Visitors try a cash-days calendar, compare three plans like a menu, answer three questions to get a suggested plan, open five feature previews and fill in a mock sign-up form. Vietnamese and English. Turquoise shop wall with a tear-off calendar. Also: pricing page, landing page.">
+<meta name="description" content="BizPulse cho chủ shop biết tiền đủ dùng bao nhiêu ngày và nên làm gì trước. Xem và chọn gói Free, Pro hoặc Business.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%23fff'/%3E%3Cpath d='M3 6a3 3 0 013-3h20a3 3 0 013 3v6H3z' fill='%23d3202a'/%3E%3Cpath d='M8 21h4l3-5 3 9 2-4h4' fill='none' stroke='%230b4a50' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Cách sửa chữ: chữ tiếng Việt nằm trong thẻ, chữ tiếng Anh nằm trong data-en của cùng thẻ đó. -->
+<a class="skip" href="#goi" data-en="Skip to plans">Tới phần các gói</a>
+
+<header class="top">
+  <a class="logo" href="#dau">BizPulse</a>
+  <nav aria-label="Menu">
+    <a href="#goi" data-en="Plans">Các gói</a>
+    <a href="#goi-y" data-en="Find my plan">Gợi ý gói</a>
+    <a href="#tinh-nang" data-en="Features">Tính năng</a>
+    <a href="#so-sanh" data-en="Compare">So sánh</a>
+    <a href="#hoi-dap" data-en="Questions">Hỏi đáp</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <button type="button" data-lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="dau">
+  <div class="hero-in">
+    <div class="pitch">
+      <h1 data-en="How many days of cash does your shop have left?">Shop bạn còn bao nhiêu ngày tiền?</h1>
+      <p class="lead" data-en="BizPulse reads your sales, costs and stock. It tells you how long your cash will last and what to do first.">BizPulse đọc số liệu bán hàng, chi phí và tồn kho. Bạn biết ngay tiền đủ dùng bao lâu và nên làm gì trước.</p>
+      <p class="acts"><a class="btn" href="#goi" data-en="See the plans">Xem các gói</a> <a class="link" href="#goi-y" data-en="Help me choose">Giúp tôi chọn gói</a></p>
+    </div>
+
+    <div class="cal-wrap">
+      <div class="cal" id="cal">
+        <div class="cal-top"><i></i><span data-en="Your shop’s cash">Tiền của shop</span></div>
+        <div class="under"></div>
+        <div class="leaf" id="leaf">
+          <output class="num" id="days" for="cash spend">18</output>
+          <span class="unit" data-en="days of cash left">ngày tiền còn lại</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="try" id="try" aria-label="Thử tính">
+      <div>
+        <label for="cash" data-en="Cash you have now">Tiền đang có</label><b id="cashV"></b>
+        <input type="range" id="cash" min="5" max="200" step="1" value="54">
+      </div>
+      <div>
+        <label for="spend" data-en="Spending per day">Chi mỗi ngày</label><b id="spendV"></b>
+        <input type="range" id="spend" min="1" max="15" step="0.5" value="3">
+      </div>
+      <p data-en="Drag to try your own numbers. Cash ÷ daily spending, with no new income counted.">Kéo để thử số của shop bạn. Cách tính: tiền đang có ÷ chi mỗi ngày, chưa tính tiền thu thêm.</p>
+    </form>
+  </div>
+  <svg class="shelf" aria-hidden="true" width="100%" height="136">
+    <defs><pattern id="goods" width="980" height="136" patternUnits="userSpaceOnUse">
+      <g><rect x="20" y="84" width="120" height="46" fill="#e8a33a"/><rect x="20" y="84" width="120" height="10" fill="#f4bd63"/><rect x="60" y="84" width="40" height="46" fill="#d3202a"/><rect x="32" y="42" width="98" height="42" fill="#e8a33a"/><rect x="32" y="42" width="98" height="9" fill="#f4bd63"/><rect x="64" y="42" width="34" height="42" fill="#d3202a"/></g>
+      <g id="b"><path d="M170 130V66q0-10 8-16V24h16v26q8 6 8 16v64z" fill="#7b2f16"/><rect x="177" y="16" width="18" height="12" rx="2" fill="#d3202a"/><rect x="170" y="78" width="32" height="32" fill="#fff"/><rect x="170" y="88" width="32" height="8" fill="#0b4a50"/><path d="M194 24v26q8 6 8 16v64h-7V66q0-9-7-14V28z" fill="#000" opacity=".18"/></g>
+      <use href="#b" x="42"/><use href="#b" x="84"/>
+      <g id="c"><rect x="310" y="72" width="44" height="58" rx="4" fill="#0b4a50"/><rect x="310" y="86" width="44" height="28" fill="#fff"/><circle cx="332" cy="100" r="9" fill="#d3202a"/><rect x="312" y="68" width="40" height="7" rx="3" fill="#c9d6d8"/><rect x="344" y="75" width="10" height="55" fill="#000" opacity=".18"/></g>
+      <use href="#c" x="50"/><use href="#c" x="25" y="-62"/>
+      <g><path d="M440 130q-10-44 8-74l12-14h44l12 14q18 30 8 74z" fill="#fff"/><path d="M460 42l-8-12h60l-8 12z" fill="#e4eeee"/><path d="M462 42h40" stroke="#d3202a" stroke-width="5"/><ellipse cx="482" cy="92" rx="25" ry="20" fill="#2f8f4e"/><path d="M482 106V80m0 8l9-8m-9 14l-9-8" stroke="#fff" stroke-width="3" fill="none"/><path d="M504 42l12 14q18 30 8 74h-14q10-44-8-74l-8-14z" fill="#000" opacity=".1"/></g>
+      <g id="j"><rect x="556" y="58" width="62" height="72" rx="9" fill="#fff" opacity=".6"/><path d="M556 86h62v35q0 9-9 9h-44q-9 0-9-9z" fill="#f08a4b"/><rect x="552" y="46" width="70" height="14" rx="3" fill="#d3202a"/><rect x="563" y="66" width="6" height="54" rx="3" fill="#fff" opacity=".8"/></g>
+      <use href="#j" x="78"/>
+      <g><rect x="730" y="50" width="54" height="80" fill="#d3202a"/><rect x="737" y="62" width="40" height="26" fill="#fff"/><rect x="784" y="66" width="46" height="64" fill="#0b4a50"/><rect x="790" y="78" width="34" height="20" fill="#8ed6cb"/><rect x="773" y="50" width="11" height="80" fill="#000" opacity=".15"/></g>
+      <use href="#b" x="680"/><use href="#b" x="722"/>
+    </pattern></defs>
+    <rect width="100%" height="136" fill="url(#goods)"/>
+  </svg>
+  <div class="plank"></div>
+</section>
+
+<section class="band" id="goi">
+  <h2 data-en="Three plans for your shop">Ba gói cho shop của bạn</h2>
+  <p class="intro" data-en="The bigger the shop, the more often you need to look at your money: monthly, weekly or daily.">Shop càng lớn càng cần xem tiền thường xuyên hơn: mỗi tháng, mỗi tuần hoặc mỗi ngày.</p>
+  <div class="plans" id="plans"></div>
+</section>
+
+<section class="band finder" id="goi-y">
+  <div>
+    <h2 data-en="Not sure? Answer three questions">Chưa biết chọn gói nào? Trả lời 3 câu</h2>
+    <form id="quiz"></form>
+  </div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+</section>
+
+<section class="band" id="tinh-nang">
+  <h2 data-en="What BizPulse does for you">BizPulse làm gì cho bạn</h2>
+  <p class="intro" data-en="Choose a feature to see its screen. All figures on these screens are sample data for a made-up grocery shop.">Bấm vào từng tính năng để xem màn hình. Mọi con số trên màn hình là dữ liệu mẫu của một tiệm tạp hóa giả định.</p>
+  <div class="feat">
+    <div class="tabs" role="tablist" id="tabs" aria-label="Tính năng"></div>
+    <div class="stage" role="tabpanel" id="stage" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band" id="so-sanh">
+  <h2 data-en="Compare the three plans">So sánh 3 gói</h2>
+  <table role="table" id="cmp"></table>
+  <p class="note" data-en="* The 90-day forecast and loan file are planned for years 2–3 after launch.">* Dự báo 90 ngày và hồ sơ vay vốn có theo lộ trình năm 2–3 sau khi ra mắt.</p>
+</section>
+
+<section class="band faq" id="hoi-dap">
+  <h2 data-en="Common questions">Câu hỏi thường gặp</h2>
+  <div id="faq"></div>
+</section>
+
+<section class="band signup" id="dang-ky">
+  <div class="su-in">
+    <div class="bill" id="bill" aria-live="polite"></div>
+    <div id="formBox">
+      <h2 data-en="Sign up">Đăng ký</h2>
+      <p class="demo" data-en="This is a demo form. It takes no payment, and what you type is not saved or sent anywhere.">Đây là form mẫu. Form không thu tiền, không lưu và không gửi thông tin bạn nhập đi đâu.</p>
+      <form id="form" novalidate autocomplete="off">
+        <fieldset class="pick"><legend data-en="Plan">Gói</legend><div id="pick"></div></fieldset>
+        <p><label for="ten" data-en="Your name">Tên của bạn</label><input id="ten" aria-describedby="e-ten"><span class="err" id="e-ten"></span></p>
+        <p><label for="sdt" data-en="Phone number">Số điện thoại</label><input id="sdt" type="tel" inputmode="tel" aria-describedby="e-sdt"><span class="err" id="e-sdt"></span></p>
+        <p><label for="shop" data-en="Shop name (optional)">Tên shop (không bắt buộc)</label><input id="shop"></p>
+        <p><label for="nguon" data-en="Where is your sales data?">Số liệu bán hàng đang ở đâu?</label>
+          <select id="nguon"><option data-en="Sales software (POS)">Phần mềm bán hàng (POS)</option><option data-en="Excel file">File Excel</option><option data-en="Paper notebook">Sổ tay</option></select></p>
+        <button class="btn" data-en="Sign up (demo)">Đăng ký thử</button>
+      </form>
+    </div>
+    <div id="done" hidden tabindex="-1"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="logo">BizPulse</p>
+  <p data-en="BizPulse is a planned product made by a student group. It has not launched. BizPulse is not a lender, payment service or investment adviser, and its suggestions are for reference only.">BizPulse là sản phẩm trong đề tài của nhóm sinh viên và chưa ra mắt. BizPulse không cho vay, không trung gian thanh toán, không tư vấn đầu tư. Mọi khuyến nghị chỉ để tham khảo.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
